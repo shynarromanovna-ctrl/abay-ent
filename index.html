@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNT STAT KZ</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1120;color:#f1f5f9}
+header{padding:30px;text-align:center;background:linear-gradient(135deg,#101d35,#0e3942)}
+header h1{font-size:40px;color:#35d0bb}
+header p{color:#cbd5e1;margin-top:10px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:20px}
+button{padding:11px 16px;border:1px solid #334155;background:#162238;color:white;border-radius:10px;cursor:pointer}
+button:hover{background:#35d0bb;color:#07131b}
+.container{max-width:1200px;margin:auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.card{background:#142036;border:1px solid #273750;border-radius:16px;padding:20px;margin-bottom:20px}
+.card h3{color:#9fb2cc;font-size:14px}
+.card .value{font-size:30px;color:#35d0bb;font-weight:bold;margin-top:12px}
+h2{margin-bottom:20px;color:#35d0bb}
+section{margin-bottom:30px}
+input{padding:10px;border-radius:8px;border:1px solid #334155;background:#0b1120;color:white;margin:5px;width:160px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:12px;border-bottom:1px solid #334155;text-align:center}
+th{color:#35d0bb}
+.chartbox{background:#142036;padding:20px;border-radius:16px}
+.hidden{display:none}
+p,li{line-height:1.7}
+a{color:#35d0bb}
+</style>
+</head>
+<body>
+
+<header>
+<h1>UNT STAT KZ</h1>
+<p>Қазақстандағы ҰБТ статистикасы | Математикалық модельдеу және аналитика</p>
+<p>2004 жылдан бастап тарихи деректерді зерттеу</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Басты бет</button>
+<button onclick="showPage('history')">Тарихи деректер</button>
+<button onclick="showPage('stats')">Статистика</button>
+<button onclick="showPage('model')">Модельдеу</button>
+<button onclick="showPage('data')">Деректер енгізу</button>
+<button onclick="showPage('sources')">Дереккөздер</button>
+</nav>
+
+<div class="container">
+
+<section id="home">
+<h2>ҰБТ статистикалық зерттеуі</h2>
+<div class="cards">
+<div class="card"><h3>Деректердегі жыл саны</h3><div class="value" id="years">0</div></div>
+<div class="card"><h3>Орташа балл</h3><div class="value" id="average">0</div></div>
+<div class="card"><h3>Ең жоғары балл көрсеткіші</h3><div class="value" id="maximum">0</div></div>
+<div class="card"><h3>Ең төмен балл көрсеткіші</h3><div class="value" id="minimum">0</div></div>
+</div>
+<div class="card">
+<h2>Зерттеу мақсаты</h2>
+<p>Қазақстандағы Ұлттық бірыңғай тестілеудің тарихи статистикалық деректерін математикалық әдістер арқылы зерттеу, жылдар арасындағы нәтижелерді салыстыру, статистикалық көрсеткіштерді есептеу және математикалық модель құру.</p>
+<br>
+<h3>Зерттеу міндеттері:</h3>
+<ul>
+<li>ҰБТ статистикасын тарихи жылдар бойынша жинақтау.</li>
+<li>Математикалық статистика әдістерін қолдану.</li>
+<li>Деректерді графиктер арқылы визуализациялау.</li>
+<li>Сызықтық регрессия арқылы тенденцияны зерттеу.</li>
+<li>Модельдің сандық және сапалық бағасын жасау.</li>
+</ul>
+</div>
+<div class="card">
+<h2>ҰБТ орташа балдарының өзгеруі</h2>
+<canvas id="mainChart"></canvas>
+</div>
+</section>
+
+<section id="history" class="hidden">
+<div class="card">
+<h2>ҰБТ тарихи деректер кестесі</h2>
+<p>ҰБТ Қазақстанда 2004 жылы енгізілді. Төменде бастапқы тарихи мысал деректері берілген. Бұл толық архив емес, енгізілген деректерді ресми көздермен тексеру қажет.</p>
+<table>
+<thead><tr><th>Жыл</th><th>Орташа балл</th><th>Дерек мәртебесі</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+</section>
+
+<section id="stats" class="hidden">
+<div class="cards">
+<div class="card"><h3>Арифметикалық орта</h3><div class="value" id="mean">0</div></div>
+<div class="card"><h3>Медиана</h3><div class="value" id="median">0</div></div>
+<div class="card"><h3>Дисперсия</h3><div class="value" id="variance">0</div></div>
+<div class="card"><h3>Стандартты ауытқу</h3><div class="value" id="std">0</div></div>
+</div>
+<div class="card">
+<h2>Статистикалық қорытынды</h2>
+<p id="statConclusion"></p>
+</div>
+</section>
+
+<section id="model" class="hidden">
+<div class="card">
+<h2>Сызықтық регрессия</h2>
+<p>Модель: y = ax + b</p>
+<p>Мұнда x — жыл, y — орташа балл.</p>
+<div class="cards">
+<div class="card"><h3>a коэффициенті</h3><div class="value" id="coefA">0</div></div>
+<div class="card"><h3>b коэффициенті</h3><div class="value" id="coefB">0</div></div>
+<div class="card"><h3>R²</h3><div class="value" id="rSquared">0</div></div>
+</div>
+<label>Болжам жасалатын жыл:</label>
+<input id="futureYear" type="number" value="2027">
+<button onclick="predict()">Болжам есептеу</button>
+<p id="prediction" style="color:#35d0bb;margin-top:15px"></p>
+<p style="color:#fbbf24;margin-top:15px">Модель болжамы ресми нәтиже емес. Тарихи тест форматтарының өзгеруі салыстыруға әсер етуі мүмкін.</p>
+</div>
+</section>
+
+<section id="data" class="hidden">
+<div class="card">
+<h2>Деректер енгізу</h2>
+<p>Жаңа жыл және орташа балл енгізіңіз. Деректер браузерде сақталады.</p>
+<input id="newYear" type="number" placeholder="Жыл">
+<input id="newScore" type="number" step="0.1" placeholder="Орташа балл">
+<button onclick="addData()">Дерек қосу</button>
+<button onclick="downloadCSV()">CSV жүктеу</button>
+<button onclick="resetData()">Қалпына келтіру</button>
+</div>
+</section>
+
+<section id="sources" class="hidden">
+<div class="card">
+<h2>Дереккөздер</h2>
+<ul>
+<li><a href="https://testcenter.kz/" target="_blank">Ұлттық тестілеу орталығы</a></li>
+<li><a href="https://www.gov.kz/" target="_blank">Қазақстан Республикасының мемлекеттік порталы</a></li>
+<li><a href="https://data.egov.kz/" target="_blank">Ашық деректер порталы</a></li>
+<li><a href="https://e-history.kz/" target="_blank">E-history.kz</a></li>
+</ul>
+<br>
+<p>Деректердің дұрыстығы әр жыл бойынша ресми жарияланымдармен тексерілуі қажет. Жылдар арасындағы максималды балл және тест форматы өзгеруі мүмкін.</p>
+</div>
+</section>
+
+</div>
+
+<script>
+const initialData=[
+{year:2004,score:52.3},
+{year:2005,score:60.4},
+{year:2006,score:63.2},
+{year:2007,score:71.1},
+{year:2008,score:68},
+{year:2009,score:74.9}
+];
+
+let data=JSON.parse(localStorage.getItem("untData"))||initialData;
+
+function showPage(id){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function getScores(){
+return data.filter(d=>d.score!==null&&Number.isFinite(Number(d.score))).sort((a,b)=>a.year-b.year);
+}
+
+function mean(arr){return arr.reduce((a,b)=>a+b,0)/arr.length}
+function median(arr){
+let s=[...arr].sort((a,b)=>a-b);
+return s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;
+}
+
+function regression(ds){
+let x=ds.map(d=>d.year),y=ds.map(d=>d.score);
+if(x.length<2)return null;
+let xm=mean(x),ym=mean(y);
+let a=x.reduce((sum,v,i)=>sum+(v-xm)*(y[i]-ym),0)/x.reduce((sum,v)=>sum+(v-xm)**2,0);
+let b=ym-a*xm;
+let predictions=x.map(v=>a*v+b);
+let ssres=y.reduce((sum,v,i)=>sum+(v-predictions[i])**2,0);
+let sst=y.reduce((sum,v)=>sum+(v-ym)**2,0);
+return {a,b,r2:sst===0?null:1-ssres/sst};
+}
+
+function render(){
+let ds=getScores();
+let scores=ds.map(d=>Number(d.score));
+document.getElementById("years").textContent=data.length;
+document.getElementById("average").textContent=scores.length?mean(scores).toFixed(2):"—";
+document.getElementById("maximum").textContent=scores.length?Math.max(...scores):"—";
+document.getElementById("minimum").textContent=scores.length?Math.min(...scores):"—";
+document.getElementById("mean").textContent=scores.length?mean(scores).toFixed(2):"—";
+document.getElementById("median").textContent=scores.length?median(scores).toFixed(2):"—";
+
+let v=scores.length?scores.reduce((s,x)=>s+(x-mean(scores))**2,0)/scores.length:0;
+document.getElementById("variance").textContent=v.toFixed(2);
+document.getElementById("std").textContent=Math.sqrt(v).toFixed(2);
+
+document.getElementById("tableBody").innerHTML=data.slice().sort((a,b)=>a.year-b.year).map(d=>`<tr><td>${d.year}</td><td>${d.score??"—"}</td><td>Тексеруді қажет етеді</td></tr>`).join("");
+
+document.getElementById("statConclusion").textContent=scores.length?`Қолда бар ${scores.length} дерек бойынша орташа мән ${mean(scores).toFixed(2)} балл, медиана ${median(scores).toFixed(2)}. Дисперсия ${v.toFixed(2)}, стандартты ауытқу ${Math.sqrt(v).toFixed(2)}. Бұл қорытынды тек енгізілген мәліметтерге сүйенеді.`:"Деректер жоқ.";
+
+let r=regression(ds);
+document.getElementById("coefA").textContent=r?r.a.toFixed(4):"—";
+document.getElementById("coefB").textContent=r?r.b.toFixed(2):"—";
+document.getElementById("rSquared").textContent=r&&r.r2!==null?r.r2.toFixed(3):"—";
+
+drawChart(ds);
+}
+
+function drawChart(ds){
+const ctx=document.getElementById("mainChart");
+if(window.chart)window.chart.destroy();
+window.chart=new Chart(ctx,{
+type:"line",
+data:{
+labels:ds.map(d=>d.year),
+datasets:[{
+label:"ҰБТ орташа баллы",
+data:ds.map(d=>d.score),
+borderColor:"#35d0bb",
+backgroundColor:"#35d0bb33",
+fill:true,
+tension:.3
+}]
+},
+options:{responsive:true,plugins:{legend:{labels:{color:"white"}}},scales:{x:{ticks:{color:"white"}},y:{ticks:{color:"white"}}}}
+});
+}
+
+function predict(){
+let r=regression(getScores());
+let year=Number(document.getElementById("futureYear").value);
+if(!r||!year){document.getElementById("prediction").textContent="Деректер жеткіліксіз.";return;}
+document.getElementById("prediction").textContent=`${year} жылға модельдік болжам: ${(r.a*year+r.b).toFixed(2)} балл.`;
+}
+
+function addData(){
+let y=Number(document.getElementById("newYear").value);
+let s=Number(document.getElementById("newScore").value);
+if(!y||!Number.isFinite(s)){alert("Жыл мен баллды дұрыс енгізіңіз.");return;}
+let i=data.findIndex(d=>d.year===y);
+if(i>=0)data[i].score=s;
+else data.push({year:y,score:s});
+localStorage.setItem("untData",JSON.stringify(data));
+render();
+alert("Дерек сақталды.");
+}
+
+function resetData(){
+if(confirm("Бастапқы деректерді қалпына келтіресіз бе?")){
+data=initialData;
+localStorage.setItem("untData",JSON.stringify(data));
+render();
+}
+}
+
+function downloadCSV(){
+let csv="Жыл,Орташа балл\n"+data.map(d=>`${d.year},${d.score??""}`).join("\n");
+let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="unt-statistics.csv";
+a.click();
+}
+
+render();
+</script>
+</body>
+</html>
